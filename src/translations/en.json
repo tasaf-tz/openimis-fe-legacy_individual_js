@@ -305,5 +305,18 @@
         "value": "Answer"
       }
     }
-  }
+  },
+  "legacy_individual.gql_legacy_individual_search_perms": "Legacy Registry | View Legacy Member",
+  "legacy_individual.gql_legacy_individual_create_perms": "Legacy Registry | Add Legacy Member",
+  "legacy_individual.gql_legacy_individual_update_perms": "Legacy Registry | Edit Legacy Member",
+  "legacy_individual.gql_legacy_individual_delete_perms": "Legacy Registry | Delete Legacy Member",
+  "legacy_individual.gql_legacy_group_search_perms": "Legacy Registry | View Legacy Household",
+  "legacy_individual.gql_legacy_group_create_perms": "Legacy Registry | Add Legacy Household",
+  "legacy_individual.gql_legacy_group_update_perms": "Legacy Registry | Edit Legacy Household",
+  "legacy_individual.gql_legacy_group_delete_perms": "Legacy Registry | Delete Legacy Household",
+  "legacy_individual.gql_legacy_import_execute_perms": "Legacy Registry | Run Legacy Import",
+  "legacy_individual.gql_legacy_match_review_perms": "Legacy Registry | Review Legacy Matches",
+  "legacy_individual.gql_legacy_promotion_execute_perms": "Legacy Registry | Promote Legacy Records",
+  "legacy_individual.gql_rm4_individual_search_perms": "Legacy Registry | View RM4 Members",
+  "legacy_individual.gql_rm4_group_search_perms": "Legacy Registry | View RM4 Households"
 }
