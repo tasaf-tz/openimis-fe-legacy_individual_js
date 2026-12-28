@@ -150,11 +150,11 @@ const RM4_GROUP_PROJECTION = () => [
 const RM4_INDIVIDUAL_PROJECTION = () => [
   'id', 'uuid', 'firstName', 'lastName', 'dob', 'jsonExt', 'dateCreated',
   'location { id uuid name code type }',
-  'memberships { edges { node { role group { id uuid code } } } }',
+  'memberships { edges { node { role isActive jsonExt group { id uuid code } } } }',
 ];
 
 const RM4_GROUP_INDIVIDUAL_PROJECTION = () => [
-  'id', 'uuid', 'role', 'recipientType', 'isActive',
+  'id', 'uuid', 'role', 'recipientType', 'isActive', 'jsonExt',
   'individual { id uuid firstName lastName dob jsonExt }',
 ];
 

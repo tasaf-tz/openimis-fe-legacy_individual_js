@@ -10,7 +10,9 @@ import {
 
 import { fetchRm4Individuals } from '../../actions';
 import { DEFAULT_PAGE_SIZE, LEGACY_INDIVIDUAL_MODULE_NAME as MODULE, ROWS_PER_PAGE_OPTIONS } from '../../constants';
-import { householdOf, parseJsonExt } from '../../utils/rm4';
+import {
+  householdOf, membershipOf, membershipStatusLabel, parseJsonExt,
+} from '../../utils/rm4';
 import Rm4IndividualsFilter from './Rm4IndividualsFilter';
 
 function Rm4IndividualsSearcher({
@@ -28,7 +30,7 @@ function Rm4IndividualsSearcher({
 
   const headers = () => [
     'rm4.individual.firstName', 'rm4.individual.lastName', 'rm4.individual.dob', 'rm4.individual.role',
-    'rm4.individual.household', 'rm4.common.village', '',
+    'rm4.individual.household', 'rm4.common.village', 'rm4.individual.status', '',
   ].map((id) => (id ? t(id) : ''));
 
   const itemFormatters = () => [
@@ -38,6 +40,7 @@ function Rm4IndividualsSearcher({
     (i) => parseJsonExt(i.jsonExt).individual_role ?? '',
     (i) => householdOf(i)?.code ?? '',
     (i) => i.location?.name ?? '',
+    (i) => (membershipOf(i) ? t(membershipStatusLabel(membershipOf(i))) : ''),
     (i) => (
       <Tooltip title={t('common.viewDetail')}>
         <IconButton onClick={() => open(i)}><VisibilityIcon /></IconButton>

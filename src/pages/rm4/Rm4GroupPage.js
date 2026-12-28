@@ -11,7 +11,7 @@ import {
 import { fetchRm4Group, fetchRm4GroupIndividuals } from '../../actions';
 import Rm4AnswersPanel from '../../components/rm4/Rm4AnswersPanel';
 import { LEGACY_INDIVIDUAL_MODULE_NAME as MODULE, RIGHT_RM4_INDIVIDUAL_SEARCH } from '../../constants';
-import { districtOf, parseJsonExt } from '../../utils/rm4';
+import { districtOf, membershipStatusLabel, parseJsonExt } from '../../utils/rm4';
 import Rm4DetailShell from './Rm4DetailShell';
 
 const useStyles = makeStyles((theme) => ({ paper: theme.paper.paper }));
@@ -63,13 +63,14 @@ function Rm4GroupPage({
           module={MODULE}
           header={formatMessageWithValues(intl, MODULE, 'rm4.group.members', { count: (members || []).length })}
           headers={['rm4.individual.firstName', 'rm4.individual.lastName', 'rm4.individual.dob',
-            'rm4.individual.role', 'rm4.individual.recipient']}
+            'rm4.individual.role', 'rm4.individual.recipient', 'rm4.individual.status']}
           itemFormatters={[
             (m) => m.individual?.firstName,
             (m) => m.individual?.lastName,
             (m) => m.individual?.dob,
             (m) => m.role,
             (m) => m.recipientType || '',
+            (m) => t(membershipStatusLabel(m)),
           ]}
           items={members || []}
           fetching={fetchingMembers}

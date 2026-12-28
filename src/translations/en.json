@@ -294,7 +294,18 @@
         "household": "Household",
         "recipient": "Recipient",
         "externalId": "Member code",
+        "status": "Status",
+        "statusDate": "Status updated",
+        "statusBy": "Updated by",
+        "statusInterview": "Survey interview",
         "helmet": "RM4 Member — {name}"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "died": "Died",
+        "left": "Left the household",
+        "notAMember": "Not a member"
       },
       "answers": {
         "title": "Answers",

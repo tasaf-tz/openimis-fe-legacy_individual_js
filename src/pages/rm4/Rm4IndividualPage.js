@@ -10,7 +10,9 @@ import {
 import { fetchRm4Individual } from '../../actions';
 import Rm4AnswersPanel from '../../components/rm4/Rm4AnswersPanel';
 import { LEGACY_INDIVIDUAL_MODULE_NAME as MODULE, RIGHT_RM4_GROUP_SEARCH } from '../../constants';
-import { householdOf, parseJsonExt } from '../../utils/rm4';
+import {
+  householdOf, membershipOf, membershipStatusLabel, parseJsonExt,
+} from '../../utils/rm4';
 import Rm4DetailShell from './Rm4DetailShell';
 
 function Rm4IndividualPage({
@@ -27,6 +29,8 @@ function Rm4IndividualPage({
   const person = rm4Individual?.uuid === uuid ? rm4Individual : null;
   const ext = parseJsonExt(person?.jsonExt);
   const household = householdOf(person);
+  const membership = membershipOf(person);
+  const validation = parseJsonExt(membership?.jsonExt).validation_status;
   const name = [person?.firstName, person?.lastName].filter(Boolean).join(' ');
   const householdLink = household && rights.includes(RIGHT_RM4_GROUP_SEARCH) ? (
     <Link
@@ -50,6 +54,12 @@ function Rm4IndividualPage({
         [t('rm4.individual.externalId'), ext.external_id],
         [t('rm4.common.village'), person?.location?.name],
         [t('rm4.individual.household'), householdLink],
+        [t('rm4.individual.status'), membership ? t(membershipStatusLabel(membership)) : null],
+        ...(validation ? [
+          [t('rm4.individual.statusDate'), validation.date],
+          [t('rm4.individual.statusBy'), validation.updated_by],
+          [t('rm4.individual.statusInterview'), validation.interview_key],
+        ] : []),
       ]}
     >
       <Rm4AnswersPanel jsonExt={ext} />
